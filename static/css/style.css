@@ -1,0 +1,114 @@
+:root {
+  --navbar-height: 64px;
+  --sidebar-width: 260px;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+/* NAVBAR */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: var(--navbar-height);
+  width: 100%;
+  z-index: 1002;
+}
+
+nav .nav-wrapper {
+  position: relative;
+}
+
+/* Botão menu */
+.menu-btn {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #fff;
+}
+
+.menu-btn i {
+  font-size: 28px;
+}
+
+/* OVERLAY */
+.overlay {
+  position: fixed;
+  top: var(--navbar-height);
+  left: 0;
+  width: 100%;
+  height: calc(100vh - var(--navbar-height));
+  background: rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.3s;
+  z-index: 1000;
+}
+
+.overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* SIDEBAR (overlay) */
+.sidebar {
+  position: fixed;
+  top: var(--navbar-height);
+  left: 0;
+  width: var(--sidebar-width);
+  height: calc(100vh - var(--navbar-height));
+  background: #263238;
+  transform: translateX(-100%);
+  transition: transform 0.3s;
+  z-index: 1001;
+}
+
+.sidebar.active {
+  transform: translateX(0);
+}
+
+.sidebar ul li a {
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+  cursor: pointer;
+}
+
+.sidebar ul li a:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* DROPDOWN */
+.submenu {
+  display: none;
+  background: #37474f;
+}
+
+.submenu a {
+  padding-left: 60px;
+  font-size: 0.9rem;
+}
+
+.submenu.active {
+  display: block;
+}
+
+/* CONTEÚDO */
+.content {
+  margin-top: var(--navbar-height);
+  padding: 20px;
+
+  display: flex;
+  justify-content: center; /* centraliza horizontal */
+}
+
+.page-content {
+  width: 100%;
+  max-width: 1200px; /* largura máxima */
+}
